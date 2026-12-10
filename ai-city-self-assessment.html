@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI City Self Assessment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0B1524;--ink2:#36434F;--ink3:#55626F;--surface:#fff;--card:#fff;--wash:#F3F6FA;
+    --navy:#0A2A5E;--navy2:#0A2A5E;--blue:#1F5CA8;--orange:#D9600A;--line:#D8DEE6;--line2:#E9EDF2}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 'Instrument Sans',-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+  a{color:var(--blue);text-underline-offset:2px}
+  .hero{background:var(--navy);color:#fff}
+  .wrap{max-width:860px;margin:0 auto;padding:26px 28px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .back{color:#D6E1F1;font-size:15px;font-weight:600;text-decoration:none}
+  .back:hover{color:#fff;text-decoration:underline}
+  .langs{display:flex;gap:6px}
+  .langs button{border:1px solid #6F8FC0;background:transparent;padding:6px 12px;font:inherit;font-size:14px;font-weight:600;color:#D6E1F1;cursor:pointer}
+  .langs button.on{background:#fff;border-color:#fff;color:var(--navy)}
+  .brand{display:flex;align-items:center;gap:13px;margin:26px 0 8px}
+  .brand img{height:40px;width:auto;display:block}
+  .brandtxt{font-size:15px;line-height:1.35;color:#D6E1F1}
+  .brandtxt b{display:block;color:#fff;font-weight:600}
+  .hero .eyebrow{font-size:15px;color:#FFC592;margin-top:18px}
+  .hero h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(34px,5.4vw,54px);line-height:1.04;letter-spacing:-.01em;margin:.25em 0 .3em}
+  .hero .lead{font-size:17px;color:#E4ECF7;max-width:64ch;margin:0 0 24px}
+  .pwrap{display:flex;align-items:center;gap:14px;padding-bottom:8px}
+  .pbar{flex:1;height:6px;background:rgba(255,255,255,.26);overflow:hidden}
+  .pfill{height:100%;background:#fff;transition:width .25s}
+  .pnum{font-size:14.5px;font-weight:600;color:#E4ECF7;min-width:60px;text-align:right;font-variant-numeric:tabular-nums}
+  .stage{max-width:860px;margin:40px auto 72px;padding:0 28px}
+  @media(max-width:640px){.wrap{padding:20px 16px}.stage{padding:0 16px;margin-top:28px} body{font-size:16px}}
+  .slide{border-top:2px solid var(--navy);padding:22px 0 0}
+  .bt{display:inline-block;font-size:15px;font-weight:600;color:var(--blue)}
+  .qh{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.005em;font-size:clamp(24px,3.2vw,31px);line-height:1.2;color:var(--ink);margin:.3em 0 .8em}
+  .opts{display:flex;flex-direction:column;gap:10px}
+  .opt{text-align:left;border:1.5px solid var(--line);padding:14px 16px;font:inherit;color:var(--ink);cursor:pointer;background:#fff;transition:border-color .12s}
+  .opt:hover{border-color:var(--blue)}
+  .opt.sel{border-color:var(--navy);background:var(--navy);color:#fff;font-weight:600}
+  .pf{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.pf{grid-template-columns:1fr}}
+  .pf label{font-size:14.5px;color:var(--ink2);display:flex;flex-direction:column;gap:6px;font-weight:600}
+  .pf input,.pf select,textarea{border:1.5px solid var(--line);border-radius:0;padding:11px 12px;font:inherit;color:var(--ink);background:#fff;width:100%}
+  .pf input:focus,.pf select:focus,textarea:focus{border-color:var(--blue)}
+  .nav{display:flex;justify-content:space-between;align-items:center;margin-top:26px;gap:10px}
+  .abtn{border:0;background:var(--navy);color:#fff;font:inherit;font-weight:600;font-size:16px;padding:13px 24px;cursor:pointer}
+  .abtn:hover{background:var(--blue)}
+  .abtn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink2)}
+  .abtn.ghost:hover{background:var(--wash)}
+  #amiss{font-size:15px;color:#B04A00;font-weight:600}
+  /* review */
+  .rvsec{border-top:1px solid var(--line);margin:18px 0 0}
+  .rvhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0 8px;font-size:16px;font-weight:600;color:var(--ink)}
+  .rvhead a{font-size:15px;color:var(--blue);cursor:pointer;font-weight:500;text-decoration:underline}
+  .rvrow{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line2);font-size:15.5px}
+  .rvrow .rq{color:var(--ink3);max-width:56%}
+  .rvrow .ra{color:var(--ink);font-weight:600;text-align:right}
+  .confirmbar{margin-top:24px;padding:18px 20px;background:var(--wash);border-left:3px solid var(--orange);
+              display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .confirmbar b{font-size:18px;color:var(--ink)}
+  /* results */
+  .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  @media(max-width:820px){.rgrid{grid-template-columns:1fr}}
+  .rtierchip{display:inline-block;font-size:14px;font-weight:600;color:#fff;padding:2px 10px;vertical-align:3px;margin-left:10px}
+  .rbar{margin:12px 0}
+  .rbar .rl{display:flex;justify-content:space-between;font-size:15px;color:var(--ink2);font-weight:500}
+  .rbar .tr{height:10px;background:var(--line2);margin-top:5px;overflow:hidden}
+  .rbar .fl{height:100%;background:var(--blue)}
+  .rbox{border-top:1px solid var(--line);padding:16px 0 4px}
+  .rbox h4{margin:0 0 8px;font-size:15px;color:var(--blue);font-weight:600}
+  .rbox .kv{font-size:15.5px;color:var(--ink2);margin:6px 0}
+  .rbox .kv b{color:var(--ink)}
+  .rready{margin-top:14px;padding:14px 16px;background:var(--navy);color:#E4ECF7;font-size:15.5px}
+  .rready b{color:#fff}
+  .rnote{font-size:14.5px;color:var(--ink3);margin-top:14px}
+  .foot{font-size:14.5px;color:var(--ink3);margin-top:28px}
+  /* print report */
+  #printdoc{display:none}
+  @media print{
+    @page{size:A4;margin:16mm}
+    body{background:#fff}
+    body>*:not(#printdoc){display:none!important}
+    #printdoc{display:block;font:11.5pt/1.5 'Fraunces',Georgia,"Times New Roman",serif;color:#152433}
+    #printdoc .ph{border-bottom:3px solid #0A3050;padding-bottom:8px;margin-bottom:14px}
+    #printdoc .ph .org{font:700 9pt/1.3 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#0A3050}
+    #printdoc .ph h1{font-size:20pt;margin:4px 0 2px;color:#0A3050}
+    #printdoc .ph .meta{font:9pt Arial,sans-serif;color:#555}
+    #printdoc h2{font:700 11pt Arial,sans-serif;color:#0A3050;border-left:4px solid #E87722;padding-left:8px;margin:16px 0 6px;page-break-after:avoid}
+    #printdoc .qa{display:flex;justify-content:space-between;gap:14px;font-size:10.5pt;padding:3px 0;border-bottom:.5pt solid #ddd;page-break-inside:avoid}
+    #printdoc .qa .q{color:#555;max-width:55%}
+    #printdoc .qa .a{font-weight:700;text-align:right}
+    #printdoc .score{font:700 10pt Arial,sans-serif;color:#0072CE}
+    #printdoc .sumbox{border:1.5pt solid #0A3050;border-radius:6px;padding:10px 14px;margin:14px 0;page-break-inside:avoid}
+    #printdoc .pfoot{font:8.5pt Arial,sans-serif;color:#777;border-top:.5pt solid #bbb;margin-top:16px;padding-top:6px}
+  }
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+  <div class="topbar">
+    <a class="back" href="index.html">&larr; AI Cities Monitor</a>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-l="en">EN</button><button type="button" data-l="es">ES</button><button type="button" data-l="pt">PT</button>
+    </div>
+  </div>
+  <div class="brand"><img src="idb-logo.png" alt="IDB" onerror="this.remove()">
+    <div class="brandtxt"><b>Inter-American Development Bank</b>Cities LAB · Digital Americas</div></div>
+  <div class="eyebrow" id="a_eyebrow"></div>
+  <h1 id="a_title"></h1>
+  <p class="lead" id="a_lead"></p>
+  <div class="pwrap"><div class="pbar"><div class="pfill" id="pfill" style="width:0%"></div></div><div class="pnum" id="pnum"></div></div>
+</div></div>
+
+<div class="stage"><div class="slide" id="slide"></div>
+  <p class="foot" id="a_foot"></p>
+</div>
+<div id="printdoc"></div>
+
+<script>
+(function(){
+const OPT4={
+ dept:{en:['None','IT department only','Dedicated unit or department','Agency with mandate and budget'],
+       es:['Ninguna','Solo departamento de TI','Unidad o departamento dedicado','Agencia con mandato y presupuesto'],
+       pt:['Nenhum','Só departamento de TI','Unidade ou departamento dedicado','Agência com mandato e orçamento']},
+ staff:{en:['None','1–2 specialists','A dedicated team','Team + continuous training'],
+        es:['Ninguno','1–2 especialistas','Un equipo dedicado','Equipo + formación continua'],
+        pt:['Nenhum','1–2 especialistas','Uma equipe dedicada','Equipe + formação contínua']},
+ cdo:{en:['No dedicated role','Creation planned','Mid-level, limited authority','Senior executive with budget authority'],
+      es:['Sin cargo dedicado','Creación planificada','Nivel medio, autoridad limitada','Ejecutivo sénior con autoridad presupuestaria'],
+      pt:['Sem cargo dedicado','Criação planejada','Nível médio, autoridade limitada','Executivo sênior com autoridade orçamentária']},
+ proc:{en:['Standard IT procurement is hard','Standard OK; tech-specific is hard','We have procured data/AI before','Frameworks + market dialogue in place'],
+       es:['La compra de TI estándar es difícil','TI estándar bien; lo específico cuesta','Ya contratamos datos/IA','Marcos + diálogo con el mercado'],
+       pt:['Compras de TI padrão já são difíceis','TI padrão ok; específico é difícil','Já contratamos dados/IA','Marcos + diálogo com o mercado']},
+ conn:{en:['Limited or unreliable','Basic broadband in city offices','Fast and reliable + some public Wi-Fi','Redundant fiber + citywide coverage'],
+       es:['Limitada o inestable','Banda ancha básica en las oficinas','Rápida y confiable + algo de Wi-Fi público','Fibra redundante + cobertura en toda la ciudad'],
+       pt:['Limitada ou instável','Banda larga básica nos prédios','Rápida e confiável + algum Wi-Fi público','Fibra redundante + cobertura na cidade']},
+ comp:{en:['Local PCs only','On-premise servers','Partial cloud migration','Cloud data platform or datacenter access in operation'],
+       es:['Solo PCs locales','Servidores propios (on-premise)','Migración parcial a la nube','Plataforma de datos en la nube o acceso a datacenter en operación'],
+       pt:['Só PCs locais','Servidores próprios (on-premise)','Migração parcial para a nuvem','Plataforma de dados em nuvem ou acesso a datacenter em operação']},
+ dint:{en:['Siloed','Partial warehouse','Integrated platform','Integrated + open data & registries'],
+       es:['En silos','Almacén parcial','Plataforma integrada','Integrada + datos abiertos y registros'],
+       pt:['Em silos','Armazém parcial','Plataforma integrada','Integrada + dados abertos e cadastros']},
+ strat:{en:['None','In draft','Adopted','Adopted with targets, indicators and governance'],
+       es:['Ninguno','En borrador','Adoptado','Adoptado con metas, indicadores y gobernanza'],
+       pt:['Nenhum','Em minuta','Adotado','Adotado com metas, indicadores e governança']},
+ cases:{en:['None','1–2','3–5','6+'],es:['Ninguno','1–2','3–5','6+'],pt:['Nenhum','1–2','3–5','6+']},
+ res:{en:['No','Measured internally','Published','Published + independent review'],
+      es:['No','Medidos internamente','Publicados','Publicados + revisión independiente'],
+      pt:['Não','Medidos internamente','Publicados','Publicados + revisão independente']},
+ dprot:{en:['No framework','National law, weak local compliance','Compliance function in place','+ privacy impact assessments'],
+      es:['Sin marco','Ley nacional, cumplimiento local débil','Función de cumplimiento activa','+ evaluaciones de impacto de privacidad'],
+      pt:['Sem marco','Lei nacional, adesão local fraca','Função de conformidade ativa','+ avaliações de impacto de privacidade']},
+ ethic:{en:['None','Informal commitment','Formal policy or definition adopted','Policy + ethics committee or review board'],
+      es:['Ninguno','Compromiso informal','Política o definición formal adoptada','Política + comité de ética o instancia de revisión'],
+      pt:['Nenhum','Compromisso informal','Política ou definição formal adotada','Política + comitê de ética ou instância de revisão']},
+ transp:{en:['None','Internal inventory','Public registry or audits','Registry + human-oversight rules'],
+      es:['Ninguna','Inventario interno','Registro público o auditorías','Registro + reglas de supervisión humana'],
+      pt:['Nenhuma','Inventário interno','Registro público ou auditorias','Registro + regras de supervisão humana']},
+ mayor:{en:['None, or skeptical','Interested officials','Supportive — delegates and backs budget','Champion — personal public priority'],
+      es:['Ninguno o escéptico','Funcionarios interesados','Apoya — delega y respalda presupuesto','Campeón — prioridad pública personal'],
+      pt:['Nenhum ou cético','Servidores interessados','Apoia — delega e banca orçamento','Campeão — prioridade pública pessoal']},
+ auto:{en:['None — every step needs political sign-off','Low','Moderate','High — clear mandate to execute'],
+      es:['Ninguna — todo requiere aval político','Baja','Moderada','Alta — mandato claro para ejecutar'],
+      pt:['Nenhuma — tudo exige aval político','Baixa','Moderada','Alta — mandato claro para executar']},
+ counc:{en:['Opposition or blockage','Indifferent','Supports case by case','Broad support, including legislation'],
+      es:['Oposición o bloqueo','Indiferente','Apoya caso a caso','Apoyo amplio, incluida legislación'],
+      pt:['Oposição ou bloqueio','Indiferente','Apoia caso a caso','Apoio amplo, inclusive legislação']},
+ ecos:{en:['None','Incipient conversations','Active partnership with one of the two','Active partnerships with both'],
+      es:['Ninguno','Conversaciones incipientes','Alianza activa con uno de los dos','Alianzas activas con ambos'],
+      pt:['Nenhum','Conversas incipientes','Parceria ativa com um dos dois','Parcerias ativas com ambos']},
+ bud:{en:['Under US$50M','US$50M–200M','US$200M–1B','Over US$1B'],
+      es:['Menos de US$50 M','US$50–200 M','US$200 M–1.000 M','Más de US$1.000 M'],
+      pt:['Abaixo de US$50 mi','US$50–200 mi','US$200 mi–1 bi','Acima de US$1 bi']},
+ debt:{en:['No — cannot contract debt independently','Restricted — debt ceiling or fiscal law','Yes — with state/federal guarantee (standard model)','Yes — directly, without guarantee'],
+      es:['No — no puede endeudarse de forma independiente','Restringida — tope de deuda o ley fiscal','Sí — con garantía estatal/federal (modelo estándar)','Sí — directamente, sin garantía'],
+      pt:['Não — não pode se endividar de forma independente','Restrito — teto de dívida ou lei fiscal','Sim — com garantia estadual/federal (modelo padrão)','Sim — diretamente, sem garantia']},
+ health:{en:['Fiscal crisis / debt renegotiation','Under fiscal adjustment program','Minor restrictions — manageable','Healthy — no fiscal constraints'],
+      es:['Crisis fiscal / renegociación de deuda','En programa de ajuste fiscal','Restricciones menores — manejables','Sana — sin restricciones fiscales'],
+      pt:['Crise fiscal / renegociação de dívida','Em programa de ajuste fiscal','Restrições menores — administráveis','Saudável — sem restrições fiscais']},
+ ppp:{en:['None, and no current interest','No experience, but strong interest','PPP under structuring or negotiation','Active PPPs in operation'],
+      es:['Ninguna y sin interés actual','Sin experiencia, pero con fuerte interés','APP en estructuración o negociación','APP activas en operación'],
+      pt:['Nenhuma e sem interesse atual','Sem experiência, mas com forte interesse','PPP em estruturação ou negociação','PPPs ativas em operação']},
+ rel:{en:['No prior relationship','National level only, not municipal','Yes — one operation','Yes — multiple operations'],
+      es:['Sin relación previa','Solo a nivel nacional, no municipal','Sí — una operación','Sí — múltiples operaciones'],
+      pt:['Sem relação prévia','Só em nível nacional, não municipal','Sim — uma operação','Sim — múltiplas operações']},
+ pipe:{en:['No current pipeline','Identified opportunity — no formal process yet','In preparation or structuring','Approved and under execution'],
+      es:['Sin pipeline actual','Oportunidad identificada — sin proceso formal','En preparación o estructuración','Aprobada y en ejecución'],
+      pt:['Sem pipeline atual','Oportunidade identificada — sem processo formal','Em preparação ou estruturação','Aprovada e em execução']},
+ instr:{en:['Technical cooperation (grant)','Loan / credit operation','PPP / private participation','Blended (public–private)'],
+      es:['Cooperación técnica (donación)','Préstamo / operación de crédito','APP / participación privada','Combinado (público–privado)'],
+      pt:['Cooperação técnica (doação)','Empréstimo / operação de crédito','PPP / participação privada','Misto (público–privado)']},
+ net:{en:['Not now','Yes — information first','Yes — join the network','Yes — and host or co-lead activities'],
+      es:['Ahora no','Sí — primero información','Sí — sumarse a la red','Sí — y acoger o co-liderar actividades'],
+      pt:['Agora não','Sim — primeiro informações','Sim — integrar a rede','Sim — e sediar ou co-liderar atividades']},
+ dlg:{en:['Just exploring for now','Yes — within this year','Yes — within 90 days','Yes — immediately'],
+      es:['Solo explorando por ahora','Sí — dentro de este año','Sí — en 90 días','Sí — de inmediato'],
+      pt:['Só explorando por enquanto','Sim — ainda neste ano','Sim — em 90 dias','Sim — imediatamente']}};
+
+const QT={
+ q1:{o:'dept',en:'Dedicated digital/data department or agency',es:'Departamento o agencia digital/de datos dedicado',pt:'Departamento ou agência digital/de dados dedicado'},
+ q2:{o:'staff',en:'Qualified staff for data/AI (dedicated public servants)',es:'Personal calificado en datos/IA (funcionarios dedicados)',pt:'Pessoal habilitado em dados/IA (servidores dedicados)'},
+ q3:{o:'cdo',en:'Technical leadership — CDO/CTO or equivalent',es:'Liderazgo técnico — CDO/CTO o equivalente',pt:'Liderança técnica — CDO/CTO ou equivalente'},
+ q4:{o:'proc',en:'Technology procurement capacity',es:'Capacidad de compra pública de tecnología',pt:'Capacidade de compra pública de tecnologia'},
+ q5:{o:'conn',en:'Connectivity — fast internet and public Wi-Fi',es:'Conectividad — internet rápida y Wi-Fi público',pt:'Conectividade — internet rápida e Wi-Fi público'},
+ q6:{o:'comp',en:'Computing and hosting — servers, cloud, datacenters',es:'Cómputo y alojamiento — servidores, nube, datacenters',pt:'Computação e hospedagem — servidores, nuvem, datacenters'},
+ q7:{o:'dint',en:'Data integration across departments',es:'Integración de datos entre secretarías',pt:'Integração de dados entre secretarias'},
+ q8:{o:'strat',en:'Digital/AI strategy, law or program',es:'Estrategia, ley o programa digital/de IA',pt:'Estratégia, lei ou programa digital/de IA'},
+ q9:{o:'cases',en:'AI use cases deployed or piloted',es:'Casos de uso de IA implantados o en piloto',pt:'Casos de uso de IA implantados ou em piloto'},
+ q10:{o:'res',en:'Results measured against targets and indicators',es:'Resultados medidos contra metas e indicadores',pt:'Resultados medidos contra metas e indicadores'},
+ q11:{o:'dprot',en:'Data protection applied to city operations',es:'Protección de datos aplicada a la operación municipal',pt:'Proteção de dados aplicada à operação municipal'},
+ q12:{o:'ethic',en:'Ethical AI — definition and commitment',es:'IA ética — definición y compromiso',pt:'IA ética — definição e compromisso'},
+ q13:{o:'transp',en:'Algorithm transparency and audit',es:'Transparencia y auditoría de algoritmos',pt:'Transparência e auditoria de algoritmos'},
+ q14:{o:'mayor',en:"Mayor's leadership on digital/AI",es:'Liderazgo de la alcaldía en lo digital/IA',pt:'Liderança do(a) prefeito(a) no digital/IA'},
+ q15:{o:'auto',en:'Autonomy of the technical teams',es:'Autonomía de los equipos técnicos',pt:'Autonomia das equipes técnicas'},
+ q16:{o:'counc',en:'City council support',es:'Apoyo del concejo municipal',pt:'Apoio da câmara municipal'},
+ q17:{o:'ecos',en:'Private-sector and academic support',es:'Apoyo del sector privado y académico',pt:'Apoio do setor privado e acadêmico'},
+ g_bud:{o:'bud',en:'Approximate annual municipal budget',es:'Presupuesto municipal anual aproximado',pt:'Orçamento municipal anual aproximado'},
+ g_debt:{o:'debt',en:'Can the municipality contract debt?',es:'¿La municipalidad puede contratar deuda?',pt:'O município pode contratar dívida?'},
+ g_health:{o:'health',en:'Current fiscal health',es:'Salud fiscal actual',pt:'Saúde fiscal atual'},
+ g_ppp:{o:'ppp',en:'Experience with public-private partnerships',es:'Experiencia con asociaciones público-privadas',pt:'Experiência com parcerias público-privadas'},
+ g_rel:{o:'rel',en:'Prior IDB Group financing or technical support',es:'¿Financiamiento o apoyo técnico previo del Grupo BID?',pt:'Financiamento ou apoio técnico prévio do Grupo BID?'},
+ g_pipe:{o:'pipe',en:'IDB Group operation in pipeline or execution?',es:'¿Operación del Grupo BID en pipeline o ejecución?',pt:'Operação do Grupo BID em pipeline ou execução?'},
+ g_instr:{o:'instr',en:'Instruments of interest (choose any)',es:'Instrumentos de interés (elija varios)',pt:'Instrumentos de interesse (marque vários)'},
+ g_net:{o:'net',en:'Would your city join a LAC network of cities advancing AI?',es:'¿Su ciudad se sumaría a una red de ciudades de ALC que avanzan en IA?',pt:'Sua cidade integraria uma rede de cidades da ALC que avançam em IA?'},
+ g_dlg:{o:'dlg',en:'Interest in advancing the dialogue with the IDB Group',es:'Interés en avanzar el diálogo con el Grupo BID',pt:'Interesse em avançar o diálogo com o Grupo BID'}};
+
+const SEC={
+ s0:{en:'City profile',es:'Perfil de la ciudad',pt:'Perfil da cidade'},
+ s1:{en:'1 · Institutional capacity',es:'1 · Capacidad institucional',pt:'1 · Capacidade institucional'},
+ s2:{en:'2 · Infrastructure',es:'2 · Infraestructura',pt:'2 · Infraestrutura'},
+ s3:{en:'3 · Plans and projects',es:'3 · Planes o proyectos',pt:'3 · Planos ou projetos'},
+ s4:{en:'4 · Ethical use of AI',es:'4 · Uso ético de la IA',pt:'4 · Uso ético da IA'},
+ s5:{en:'5 · Political-institutional commitment',es:'5 · Compromiso político-institucional',pt:'5 · Compromisso político-institucional'},
+ s6:{en:'6 · Financing and fiscal capacity',es:'6 · Financiamiento y capacidad fiscal',pt:'6 · Financiamento e capacidade fiscal'},
+ s7:{en:'7 · Relationship with the IDB',es:'7 · Relación con el BID',pt:'7 · Relacionamento com o BID'},
+ s8:{en:'8 · Interest in advancing',es:'8 · Interés en avanzar',pt:'8 · Interesse em avançar'},
+ s9:{en:'9 · Focal point and availability',es:'9 · Punto focal y disponibilidad',pt:'9 · Ponto focal e disponibilidade'},
+ s10:{en:'10 · Final verification',es:'10 · Verificación final',pt:'10 · Verificação final'}};
+
+const UI={
+en:{eyebrow:'Digital Americas · pre-qualification instrument · prototype',title:'AI City Self Assessment',
+ lead:'Ten short sections, one question at a time: identify, pre-assess, measure and qualify your city’s capacity to adopt AI — ending with a confirmation screen and a formatted PDF report. Nothing is transmitted: answers stay on this page until you copy, download or print them.',
+ profile:{city:'City',country:'Country',pop:'Population',mand:'Current mandate ends',
+   popOpts:['—','<100k','100k–500k','500k–1M','1M–5M','>5M'],mandOpts:['—','<1 year','1–2 years','2–4 years','>4 years']},
+ focal:{name:'Full name',role:'Role / institution',email:'Email',phone:'Phone / WhatsApp',avail:'Availability for a call',
+   availOpts:['—','Mornings','Afternoons','Flexible'],notes:'Additional context for the IDB Cities LAB team (optional)',
+   notesPh:'Key contacts, project ideas, political timing, sensitivities…'},
+ nav:{back:'Back',next:'Continue',review:'Review answers',restart:'Start over',optional:'optional',edit:'edit'},
+ missing:n=>n+' answer(s) missing — taking you to the first one',
+ review:{h:'Please review your answers',confirm:'Do you confirm the information?',yes:'Confirm and generate PDF',unans:'—'},
+ r:{title:'Your profile',overall:'Overall self-reported maturity',score:'score',
+  tiers:{dev:'Developing',emerg:'Emerging',acel:'Accelerating',lider:'Regional leader level'},
+  idb:'IDB engagement readout',spon:'Political sponsorship',sponY:'present',sponN:'not yet',none:'—',
+  readiness:'Engagement readiness',levels:{exp:'Exploratory',pipe:'Pipeline candidate',ready:'Ready for financing-preparation dialogue'},
+  next:{exp:'Suggested next step: join the Digital Americas Dialogues and the Digital Academy to build the case internally.',
+   pipe:'Suggested next step: a pre-qualification conversation with IDB Cities LAB; scope a technical cooperation.',
+   ready:'Suggested next step: financing-preparation dialogue with the IDB Housing and Urban Development Division / Cities LAB.'},
+  compare:'Self-reported scores use the same tier definitions as the Index, but are not directly comparable with its documented-evidence positions.',
+  privacy:'Prototype — not an official IDB instrument. No data is transmitted.',
+  copy:'Copy summary',copied:'Copied ✓',dl:'Download JSON',pdf:'PDF / Print',
+  pdfHint:'In the print dialog, choose "Save as PDF" to download the report.'},
+ rep:{title:'AI City Self Assessment — Report',date:'Date',lang:'Language',focal:'Focal point',avail:'Availability',
+  summary:'Summary',readiness:'Engagement readiness',nextstep:'Suggested next step'}},
+es:{eyebrow:'Digital Americas · instrumento de precalificación · prototipo',title:'AI City Self Assessment',
+ lead:'Diez secciones breves, una pregunta a la vez: identifique, preevalúe, mida y califique la capacidad de su ciudad para adoptar IA — con pantalla de confirmación y un informe PDF bien formateado al final. Nada se transmite: las respuestas permanecen en esta página hasta que usted las copie, descargue o imprima.',
+ profile:{city:'Ciudad',country:'País',pop:'Población',mand:'Fin del mandato actual',
+   popOpts:['—','<100 mil','100–500 mil','500 mil–1 M','1–5 M','>5 M'],mandOpts:['—','<1 año','1–2 años','2–4 años','>4 años']},
+ focal:{name:'Nombre completo',role:'Cargo / institución',email:'Correo electrónico',phone:'Teléfono / WhatsApp',avail:'Disponibilidad para una llamada',
+   availOpts:['—','Mañanas','Tardes','Flexible'],notes:'Contexto adicional para el equipo del Cities LAB del BID (opcional)',
+   notesPh:'Contactos clave, ideas de proyecto, tiempos políticos, sensibilidades…'},
+ nav:{back:'Atrás',next:'Continuar',review:'Revisar respuestas',restart:'Empezar de nuevo',optional:'opcional',edit:'editar'},
+ missing:n=>'faltan '+n+' respuesta(s) — vamos a la primera',
+ review:{h:'Revise sus respuestas',confirm:'¿Confirma la información?',yes:'Confirmar y generar PDF',unans:'—'},
+ r:{title:'Su perfil',overall:'Madurez general autoinformada',score:'puntaje',
+  tiers:{dev:'En desarrollo',emerg:'Emergente',acel:'En aceleración',lider:'Nivel líder regional'},
+  idb:'Lectura de vínculo con el BID',spon:'Patrocinio político',sponY:'presente',sponN:'todavía no',none:'—',
+  readiness:'Preparación para el diálogo',levels:{exp:'Exploratorio',pipe:'Candidata a pipeline',ready:'Lista para diálogo de preparación de financiamiento'},
+  next:{exp:'Próximo paso sugerido: sumarse a los Digital Americas Dialogues y a la Digital Academy para construir el caso internamente.',
+   pipe:'Próximo paso sugerido: conversación de precalificación con el Cities LAB del BID; delimitar una cooperación técnica.',
+   ready:'Próximo paso sugerido: diálogo de preparación de financiamiento con la División de Vivienda y Desarrollo Urbano del BID / Cities LAB.'},
+  compare:'Los puntajes autoinformados usan las mismas definiciones de niveles del Index, pero no son directamente comparables con sus posiciones basadas en evidencia documentada.',
+  privacy:'Prototipo — no es un instrumento oficial del BID. Ningún dato se transmite.',
+  copy:'Copiar resumen',copied:'Copiado ✓',dl:'Descargar JSON',pdf:'PDF / Imprimir',
+  pdfHint:'En el diálogo de impresión, elija "Guardar como PDF" para descargar el informe.'},
+ rep:{title:'AI City Self Assessment — Informe',date:'Fecha',lang:'Idioma',focal:'Punto focal',avail:'Disponibilidad',
+  summary:'Resumen',readiness:'Preparación para el diálogo',nextstep:'Próximo paso sugerido'}},
+pt:{eyebrow:'Digital Americas · instrumento de pré-qualificação · protótipo',title:'AI City Self Assessment',
+ lead:'Dez seções curtas, uma pergunta por vez: identifique, pré-avalie, mensure e qualifique a capacidade da sua cidade para adotar IA — com tela de confirmação e um relatório PDF bem formatado ao final. Nada é transmitido: as respostas ficam nesta página até você copiá-las, baixá-las ou imprimi-las.',
+ profile:{city:'Cidade',country:'País',pop:'População',mand:'Fim do mandato atual',
+   popOpts:['—','<100 mil','100–500 mil','500 mil–1 mi','1–5 mi','>5 mi'],mandOpts:['—','<1 ano','1–2 anos','2–4 anos','>4 anos']},
+ focal:{name:'Nome completo',role:'Cargo / instituição',email:'E-mail',phone:'Telefone / WhatsApp',avail:'Disponibilidade para uma chamada',
+   availOpts:['—','Manhãs','Tardes','Flexível'],notes:'Contexto adicional para a equipe do Cities LAB do BID (opcional)',
+   notesPh:'Contatos-chave, ideias de projeto, tempos políticos, sensibilidades…'},
+ nav:{back:'Voltar',next:'Continuar',review:'Revisar respostas',restart:'Recomeçar',optional:'opcional',edit:'editar'},
+ missing:n=>'faltam '+n+' resposta(s) — indo para a primeira',
+ review:{h:'Revise suas respostas',confirm:'Confirma as informações?',yes:'Confirmar e gerar PDF',unans:'—'},
+ r:{title:'Seu perfil',overall:'Maturidade geral autodeclarada',score:'escore',
+  tiers:{dev:'Em desenvolvimento',emerg:'Emergente',acel:'Em aceleração',lider:'Nível líder regional'},
+  idb:'Leitura de vínculo com o BID',spon:'Patrocínio político',sponY:'presente',sponN:'ainda não',none:'—',
+  readiness:'Prontidão para o diálogo',levels:{exp:'Exploratória',pipe:'Candidata a pipeline',ready:'Pronta para diálogo de preparação de financiamento'},
+  next:{exp:'Próximo passo sugerido: participar dos Digital Americas Dialogues e da Digital Academy para construir o caso internamente.',
+   pipe:'Próximo passo sugerido: conversa de pré-qualificação com o Cities LAB do BID; escopo de uma cooperação técnica.',
+   ready:'Próximo passo sugerido: diálogo de preparação de financiamento com a Divisão de Habitação e Desenvolvimento Urbano do BID / Cities LAB.'},
+  compare:'Os escores autodeclarados usam as mesmas definições de níveis do Index, mas não são diretamente comparáveis com as posições baseadas em evidência documentada.',
+  privacy:'Protótipo — não é um instrumento oficial do BID. Nenhum dado é transmitido.',
+  copy:'Copiar resumo',copied:'Copiado ✓',dl:'Baixar JSON',pdf:'PDF / Imprimir',
+  pdfHint:'No diálogo de impressão, escolha "Salvar como PDF" para baixar o relatório.'},
+ rep:{title:'AI City Self Assessment — Relatório',date:'Data',lang:'Idioma',focal:'Ponto focal',avail:'Disponibilidade',
+  summary:'Resumo',readiness:'Prontidão para o diálogo',nextstep:'Próximo passo sugerido'}}};
+
+const DIMQ={s1:['q1','q2','q3','q4'],s2:['q5','q6','q7'],s3:['q8','q9','q10'],s4:['q11','q12','q13'],s5:['q14','q15','q16','q17']};
+const SECQ={s6:['g_bud','g_debt','g_health','g_ppp'],s7:['g_rel','g_pipe'],s8:['g_net','g_dlg']};
+const TIERC={dev:'#55626F',emerg:'#2463B0',acel:'#1F4E96',lider:'#0A2A5E'};
+const SLIDES=[{t:'profile',sec:'s0'}];
+for(const s of ['s1','s2','s3','s4','s5']) for(const q of DIMQ[s]) SLIDES.push({t:'q',id:q,sec:s});
+for(const s of ['s6','s7']) for(const q of SECQ[s]) SLIDES.push({t:'q',id:q,sec:s,g:1});
+SLIDES.push({t:'multi',id:'g_instr',sec:'s7'});
+for(const q of SECQ.s8) SLIDES.push({t:'q',id:q,sec:'s8',g:1});
+SLIDES.push({t:'focal',sec:'s9'},{t:'review',sec:'s10'});
+const NS=SLIDES.length; // 29
+let lang='en', cur=0, done=false;
+const ans={}, gans={g_instr:[]},
+  prof={city:'',country:'',pop:'',mand:''},
+  focal={name:'',role:'',email:'',phone:'',avail:'',notes:''};
+const $=id=>document.getElementById(id);
+const L=()=>UI[lang];
+const qtext=id=>QT[id][lang];
+const qopts=id=>OPT4[QT[id].o][lang];
+const aval=id=>{const v=(id.startsWith('g')?gans:ans)[id];return v===undefined?null:v;};
+
+function chrome(){
+  const l=L();
+  $('a_eyebrow').textContent=l.eyebrow; $('a_title').textContent=l.title; $('a_lead').textContent=l.lead;
+  $('a_foot').innerHTML=l.r.privacy;
+  document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+  $('pfill').style.width=(done?100:cur/NS*100)+'%';
+  $('pnum').textContent=done?'✓':(cur+1)+' / '+NS;
+}
+function nav(nextLabel){
+  const l=L();
+  return `<div class="nav">
+    <button type="button" class="abtn ghost" id="bback" ${cur===0?'style="visibility:hidden"':''}>${l.nav.back}</button>
+    <span id="amiss"></span>
+    <button type="button" class="abtn" id="bnext">${nextLabel}</button></div>`;
+}
+function show(){
+  chrome();
+  const l=L(), s=SLIDES[cur], el=$('slide');
+  if(s.t==='profile'){
+    el.innerHTML=`<div class="bt">${SEC.s0[lang]}</div><div class="qh">${l.title} — ${SEC.s0[lang]}</div>
+      <div class="pf">
+        <label>${l.profile.city}<input id="p_city" value="${prof.city}"></label>
+        <label>${l.profile.country}<input id="p_country" value="${prof.country}"></label>
+        <label>${l.profile.pop}<select id="p_pop">${l.profile.popOpts.map(o=>`<option${o===prof.pop?' selected':''}>${o}</option>`).join('')}</select></label>
+        <label>${l.profile.mand}<select id="p_mand">${l.profile.mandOpts.map(o=>`<option${o===prof.mand?' selected':''}>${o}</option>`).join('')}</select></label>
+      </div>`+nav(l.nav.next);
+  } else if(s.t==='q'){
+    const val=aval(s.id);
+    el.innerHTML=`<div class="bt">${SEC[s.sec][lang]}</div><div class="qh">${qtext(s.id)}</div>
+      <div class="opts">${qopts(s.id).map((o,i)=>`<button type="button" class="opt${val===i?' sel':''}" data-v="${i}">${o}</button>`).join('')}</div>`
+      +nav(l.nav.next);
+  } else if(s.t==='multi'){
+    el.innerHTML=`<div class="bt">${SEC.s7[lang]}</div><div class="qh">${qtext('g_instr')}</div>
+      <div class="opts">${qopts('g_instr').map((o,i)=>`<button type="button" class="opt${gans.g_instr.includes(i)?' sel':''}" data-m="1" data-v="${i}">${o}</button>`).join('')}</div>`
+      +nav(l.nav.next);
+  } else if(s.t==='focal'){
+    el.innerHTML=`<div class="bt">${SEC.s9[lang]}</div><div class="qh">${SEC.s9[lang].slice(4)}</div>
+      <div class="pf">
+        <label>${l.focal.name}<input id="f_name" value="${focal.name}"></label>
+        <label>${l.focal.role}<input id="f_role" value="${focal.role}"></label>
+        <label>${l.focal.email}<input id="f_email" type="email" value="${focal.email}"></label>
+        <label>${l.focal.phone}<input id="f_phone" value="${focal.phone}"></label>
+        <label>${l.focal.avail}<select id="f_avail">${l.focal.availOpts.map(o=>`<option${o===focal.avail?' selected':''}>${o}</option>`).join('')}</select></label>
+      </div>
+      <div class="bt" style="margin-top:16px">${l.focal.notes} · ${l.nav.optional}</div>
+      <textarea id="f_notes" rows="3" style="margin-top:8px" placeholder="${l.focal.notesPh}">${focal.notes}</textarea>`
+      +nav(l.nav.review);
+  } else if(s.t==='review'){
+    review();
+    return;
+  }
+  wire();
+}
+function saveFields(){
+  if($('p_city')){prof.city=$('p_city').value;prof.country=$('p_country').value;prof.pop=$('p_pop').value;prof.mand=$('p_mand').value;}
+  if($('f_name')){focal.name=$('f_name').value;focal.role=$('f_role').value;focal.email=$('f_email').value;focal.phone=$('f_phone').value;focal.avail=$('f_avail').value;focal.notes=$('f_notes').value;}
+}
+function wire(){
+  const s=SLIDES[cur];
+  document.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    const v=+b.dataset.v;
+    if(b.dataset.m){const i=gans.g_instr.indexOf(v); i>=0?gans.g_instr.splice(i,1):gans.g_instr.push(v); show(); return;}
+    (s.id.startsWith('g')?gans:ans)[s.id]=v;
+    show();
+    setTimeout(()=>{cur++;show();},240);
+  }));
+  const bb=$('bback'); if(bb) bb.addEventListener('click',()=>{saveFields();if(cur>0){cur--;show();}});
+  const bn=$('bnext'); if(bn) bn.addEventListener('click',()=>{saveFields();cur++;show();});
+}
+function missCount(){
+  let m=0;
+  for(const s of ['s1','s2','s3','s4','s5']) for(const q of DIMQ[s]) if(ans[q]===undefined) m++;
+  if(gans.g_debt===undefined)m++; if(gans.g_rel===undefined)m++;
+  return m;
+}
+function firstMissing(){
+  for(let i=0;i<NS;i++){const s=SLIDES[i];
+    if(s.t==='q'&&!s.g&&ans[s.id]===undefined) return i;
+    if(s.t==='q'&&s.g&&(s.id==='g_debt'||s.id==='g_rel')&&gans[s.id]===undefined) return i;}
+  return 0;
+}
+function review(){
+  const l=L();
+  const secs=[];
+  const row=(q,a,i)=>`<div class="rvrow"><div class="rq">${q}</div><div class="ra">${a??'<span style="color:#B04A00">'+l.review.unans+'</span>'}</div></div>`;
+  // profile
+  let h0='';
+  h0+=row(l.profile.city,prof.city||null)+row(l.profile.country,prof.country||null)
+     +row(l.profile.pop,prof.pop&&prof.pop!=='—'?prof.pop:null)+row(l.profile.mand,prof.mand&&prof.mand!=='—'?prof.mand:null);
+  secs.push([SEC.s0[lang],0,h0]);
+  const secOf={};
+  SLIDES.forEach((s,i)=>{if(s.t==='q'||s.t==='multi'){(secOf[s.sec]=secOf[s.sec]||[]).push([s,i]);}});
+  for(const sk of ['s1','s2','s3','s4','s5','s6','s7','s8']){
+    let h='';
+    for(const [s,i] of (secOf[sk]||[])){
+      if(s.t==='multi'){
+        h+=row(qtext('g_instr'),gans.g_instr.length?gans.g_instr.map(x=>qopts('g_instr')[x]).join(' · '):null);
+      } else {
+        const v=aval(s.id);
+        h+=row(qtext(s.id),v!=null?qopts(s.id)[v]:null);
+      }
+    }
+    secs.push([SEC[sk][lang],(secOf[sk]||[[null,0]])[0][1],h]);
+  }
+  let h9=row(l.focal.name,focal.name||null)+row(l.focal.role,focal.role||null)+row(l.focal.email,focal.email||null)
+        +row(l.focal.phone,focal.phone||null)+row(l.focal.avail,focal.avail&&focal.avail!=='—'?focal.avail:null);
+  if(focal.notes) h9+=row(l.focal.notes,focal.notes);
+  secs.push([SEC.s9[lang],NS-2,h9]);
+  $('slide').innerHTML=`<div class="bt">${SEC.s10[lang]}</div><div class="qh">${l.review.h}</div>`+
+    secs.map(([name,idx,rows])=>`<div class="rvsec"><div class="rvhead"><span>${name}</span><a data-jump="${idx}">${l.nav.edit}</a></div>${rows}</div>`).join('')+
+    `<div class="confirmbar"><b>${l.review.confirm}</b>
+      <span id="amiss"></span>
+      <button type="button" class="abtn" id="bconfirm">${l.review.yes}</button></div>
+    <div class="nav" style="justify-content:flex-start"><button type="button" class="abtn ghost" id="bback">${l.nav.back}</button></div>`;
+  document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',()=>{cur=+a.dataset.jump;show();}));
+  $('bback').addEventListener('click',()=>{cur=NS-2;show();});
+  $('bconfirm').addEventListener('click',()=>{
+    const m=missCount();
+    if(m>0){$('amiss').textContent=L().missing(m);setTimeout(()=>{cur=firstMissing();show();},800);return;}
+    done=true; results(); buildPrint(); setTimeout(()=>{try{window.print();}catch(e){}},700);
+  });
+}
+function scores(){
+  const d={};
+  for(const s of ['s1','s2','s3','s4','s5']){const qs=DIMQ[s]; d[s]=Math.round(qs.reduce((a,q)=>a+ans[q],0)/(qs.length*3)*100);}
+  const overall=Math.round(Object.values(d).reduce((a,b)=>a+b,0)/5);
+  const tier=overall>=75?'lider':overall>=50?'acel':overall>=25?'emerg':'dev';
+  const spon=ans.q14>=2;
+  const debtOK=gans.g_debt>=2, healthOK=(gans.g_health??0)>=2, pipeAct=(gans.g_pipe??0)>=2, relAct=(gans.g_rel??0)>=2;
+  const rd=(debtOK&&healthOK&&spon&&(pipeAct||relAct))?'ready'
+        :(((gans.g_pipe??0)>=1||(gans.g_rel??0)>=1||(debtOK&&spon))?'pipe':'exp');
+  return {d,overall,tier,spon,rd};
+}
+function kvline(id){
+  const v=aval(id); return v!=null?qopts(id)[v]:L().r.none;
+}
+function results(){
+  chrome();
+  const l=L(), R=l.r, s=scores();
+  const bars=['s1','s2','s3','s4','s5'].map(sk=>`<div class="rbar"><div class="rl"><span>${SEC[sk][lang]}</span><span>${s.d[sk]}</span></div><div class="tr"><div class="fl" style="width:${s.d[sk]}%"></div></div></div>`).join('');
+  const kv=(label,val)=>`<div class="kv">${label}: <b>${val}</b></div>`;
+  $('slide').innerHTML=`<div class="rgrid"><div>
+    <h3 style="margin:0;font-size:20px;font-weight:600;color:var(--ink)">${R.title}${prof.city?' — '+prof.city:''}<span class="rtierchip" style="background:${TIERC[s.tier]}">${R.tiers[s.tier]}</span></h3>
+    <div style="font-size:15px;color:var(--ink3);margin:4px 0 8px">${R.overall}: <b style="color:var(--ink)">${s.overall}/100</b></div>${bars}</div>
+    <div class="rbox"><h4>${R.idb}</h4>
+      ${kv(qtext('g_rel'),kvline('g_rel'))}
+      ${kv(qtext('g_pipe'),kvline('g_pipe'))}
+      ${kv(qtext('g_debt'),kvline('g_debt'))}
+      ${kv(qtext('g_health'),kvline('g_health'))}
+      ${kv(qtext('g_net'),kvline('g_net'))}
+      ${kv(qtext('g_dlg'),kvline('g_dlg'))}
+      ${kv(R.spon,s.spon?R.sponY:R.sponN)}
+      <div class="rready"><b>${R.readiness}: ${R.levels[s.rd]}.</b><br>${R.next[s.rd]}</div>
+    </div></div>
+    <div class="rnote">${R.compare} ${R.privacy} ${R.pdfHint}</div>
+    <div class="nav" style="justify-content:flex-start;gap:10px;flex-wrap:wrap">
+      <button type="button" class="abtn" id="apdf">${R.pdf}</button>
+      <button type="button" class="abtn ghost" id="acopy">${R.copy}</button>
+      <button type="button" class="abtn ghost" id="adl">${R.dl}</button>
+      <button type="button" class="abtn ghost" id="arestart">${l.nav.restart}</button></div>`;
+  $('apdf').addEventListener('click',()=>{buildPrint();window.print();});
+  $('acopy').addEventListener('click',()=>{navigator.clipboard.writeText(summary()).then(()=>{$('acopy').textContent=R.copied;setTimeout(()=>$('acopy').textContent=R.copy,1600);});});
+  $('adl').addEventListener('click',()=>{
+    const blob=new Blob([JSON.stringify(payload(),null,1)],{type:'application/json'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+    a.download='ai-city-self-assessment.json'; a.click(); URL.revokeObjectURL(a.href);});
+  $('arestart').addEventListener('click',()=>{for(const k in ans)delete ans[k];for(const k of Object.keys(gans))if(k!=='g_instr')delete gans[k];gans.g_instr=[];focal.notes='';done=false;cur=0;show();});
+}
+function buildPrint(){
+  const l=L(), R=l.r, REP=l.rep, s=scores();
+  const dt=new Date().toISOString().slice(0,10);
+  const qa=(q,a)=>`<div class="qa"><div class="q">${q}</div><div class="a">${a}</div></div>`;
+  let h=`<div class="ph"><div class="org">Inter-American Development Bank · Cities LAB · Digital Americas</div>
+    <h1>${REP.title}</h1>
+    <div class="meta">${prof.city||'—'}, ${prof.country||'—'} · ${REP.date}: ${dt} · ${REP.lang}: ${lang.toUpperCase()} · ${l.eyebrow}</div></div>`;
+  h+=`<div class="sumbox"><b>${R.overall}:</b> ${s.overall}/100 — <b>${R.tiers[s.tier]}</b><br>`+
+     ['s1','s2','s3','s4','s5'].map(sk=>`${SEC[sk][lang]} — <span class="score">${s.d[sk]}</span>`).join(' · ')+
+     `<br><b>${REP.readiness}:</b> ${R.levels[s.rd]}<br><b>${REP.nextstep}:</b> ${R.next[s.rd].replace(/^[^:]+: /,'')}</div>`;
+  h+=`<h2>${SEC.s0[lang]}</h2>`+qa(l.profile.city,prof.city||'—')+qa(l.profile.country,prof.country||'—')
+    +qa(l.profile.pop,prof.pop||'—')+qa(l.profile.mand,prof.mand||'—');
+  for(const sk of ['s1','s2','s3','s4','s5']){
+    h+=`<h2>${SEC[sk][lang]} — <span class="score">${s.d[sk]}/100</span></h2>`;
+    for(const q of DIMQ[sk]) h+=qa(qtext(q),qopts(q)[ans[q]]);
+  }
+  for(const sk of ['s6','s7','s8']){
+    h+=`<h2>${SEC[sk][lang]}</h2>`;
+    for(const q of SECQ[sk]) h+=qa(qtext(q),kvline(q));
+    if(sk==='s7') h+=qa(qtext('g_instr'),gans.g_instr.length?gans.g_instr.map(x=>qopts('g_instr')[x]).join(' · '):R.none);
+  }
+  h+=`<h2>${SEC.s9[lang]}</h2>`+qa(l.focal.name,focal.name||'—')+qa(l.focal.role,focal.role||'—')
+    +qa(l.focal.email,focal.email||'—')+qa(l.focal.phone,focal.phone||'—')+qa(l.focal.avail,focal.avail||'—');
+  if(focal.notes) h+=qa(l.focal.notes,focal.notes);
+  h+=`<div class="pfoot">${R.compare} ${R.privacy} · idb-ai-cities-index prototype v4.1</div>`;
+  $('printdoc').innerHTML=h;
+}
+function payload(){
+  const l=L(), s=scores();
+  const dims={}; for(const sk of ['s1','s2','s3','s4','s5']) dims[SEC[sk][lang]]=s.d[sk];
+  return {instrument:'AI City Self Assessment (prototype, unofficial)',lang,date:new Date().toISOString().slice(0,10),
+   city:prof.city,country:prof.country,population:prof.pop,mandate_ends:prof.mand||null,
+   focal_point:{...focal},answers:{...ans},qualification:{...gans},
+   section_scores:dims,overall:s.overall,tier:l.r.tiers[s.tier],
+   readiness:l.r.levels[s.rd]};
+}
+function summary(){
+  const p=payload(), l=L(), R=l.r, s=scores();
+  return [`${l.title} — ${p.city||'?'}, ${p.country||'?'} (${p.date})`,
+   `${R.overall}: ${p.overall}/100 — ${p.tier}`,
+   ...['s1','s2','s3','s4','s5'].map(sk=>`  ${SEC[sk][lang]}: ${s.d[sk]}`),
+   `${qtext('g_rel')}: ${kvline('g_rel')}`,`${qtext('g_debt')}: ${kvline('g_debt')}`,
+   `${R.readiness}: ${p.readiness}`,R.privacy].join('\n');
+}
+document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>{saveFields();lang=b.dataset.l;done?results():show();}));
+show();
+})();
+</script>
+</body>
+</html>
