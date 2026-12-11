@@ -1587,7 +1587,8 @@ document.getElementById('tbl').innerHTML='<thead><tr><th>Cidade</th><th>Nível d
   const L2=$('langs2'), main=document.querySelector('.langs');
   L2.setAttribute('role','group'); L2.setAttribute('aria-label',main.getAttribute('aria-label'));
   q('.langs a').forEach(a=>{
-    const f=a.getAttribute('href'), code=f==='index.html'?'en':f.slice(0,2);
+    // the language comes from the file name; hosts with "pretty URLs" rewrite index.html, es.html, pt.html to /, /es, /pt
+    const f=a.getAttribute('href').replace(/^\.?\//,'').replace(/\.html$/,''), code=(f===''||f==='index')?'en':f.slice(0,2);
     a.setAttribute('hreflang',code); a.setAttribute('lang',code); if(a.classList.contains('on')) a.setAttribute('aria-current','page');
     const b=a.cloneNode(false); b.textContent=code.toUpperCase(); b.setAttribute('aria-label',a.textContent); L2.appendChild(b);
   });
